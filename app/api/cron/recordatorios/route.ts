@@ -14,9 +14,14 @@ export async function GET(request: Request) {
   if (!process.env.CRON_SECRET || auth !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   }
+  // La respuesta queda guardada en la base (net._http_response de pg_net), que Supabase deja leer a
+  // cualquier usuario de la base, incluido el de dashboards de la plataforma. Por eso solo lleva
+  // conteos: ni nombres, ni tareas, ni mensajes de error (esos van al registro de Vercel).
   try {
-    return NextResponse.json(await procesarRecordatorios());
+    const r = await procesarRecordatorios();
+    return NextResponse.json({ ok: true, fecha: r.fecha, hora: r.hora, diarios: r.diarios.length, puntuales: r.puntuales.length });
   } catch (e) {
-    return NextResponse.json({ error: e instanceof Error ? e.message : 'Error' }, { status: 500 });
+    console.error('recordatorios:', e);
+    return NextResponse.json({ ok: false, error: 'error_interno' }, { status: 500 });
   }
 }
