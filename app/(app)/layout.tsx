@@ -4,6 +4,7 @@ import MenuMovil from '@/components/MenuMovil';
 import NavProyectos from '@/components/NavProyectos';
 import NuevoProyecto from '@/components/NuevoProyecto';
 import RefrescoGlobal from '@/components/RefrescoGlobal';
+import Simbolo from '@/components/Simbolo';
 import { getContexto } from '@/lib/datos';
 
 export const dynamic = 'force-dynamic';
@@ -14,11 +15,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   const marca = (
     <div className="flex items-center gap-3 px-1">
-      <span className="flex h-9 w-9 items-end justify-center gap-[3px] rounded-xl bg-white/10 p-2" aria-hidden="true">
-        <span className="block h-5 w-1.5 rounded bg-azul" />
-        <span className="block h-3.5 w-1.5 rounded bg-white" />
-        <span className="block h-2 w-1.5 rounded bg-turquesa" />
-      </span>
+      <Simbolo alto={30} className="text-white" />
       <div className="min-w-0">
         <p className="truncate text-sm font-extrabold">{app}</p>
         <p className="truncate text-xs text-slate-400">{workspaceNombre}</p>
